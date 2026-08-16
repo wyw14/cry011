@@ -68,8 +68,8 @@ func main() {
 
 	h := &httptransport.Handler{
 		Auth:          application.NewAuthService(repo, clock, ids, passwords, tokens, cfg.RefreshTTL),
-		Stations:      application.NewStationService(repo, clock, ids),
-		Parcels:       application.NewParcelService(repo, clock, ids),
+		Stations:    application.NewStationService(repo, clock, ids),
+		Parcels:         application.NewParcelService(repo, clock, ids),
 		Discovery:     application.NewDiscoveryService(repo),
 		Collaboration: application.NewCollaborationService(repo, clock, ids),
 		Admin:         application.NewAdminService(repo, clock, ids),

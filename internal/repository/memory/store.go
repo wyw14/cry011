@@ -18,10 +18,10 @@ type Store struct {
 	mu          sync.RWMutex
 	users       map[string]domain.User
 	userByEmail map[string]string
-	stations    map[string]domain.Station
+	stations  map[string]domain.Station
 	members     map[string]map[string]domain.Membership
 	invites     map[string]domain.Invitation
-	parcels     map[string]domain.Parcel
+	parcels       map[string]domain.Parcel
 	comments    map[string][]domain.Comment
 	activities  map[string][]domain.Activity
 	audits      []domain.AuditEvent
@@ -39,10 +39,10 @@ func New() *Store {
 	return &Store{
 		users:       map[string]domain.User{},
 		userByEmail: map[string]string{},
-		stations:    map[string]domain.Station{},
+		stations:  map[string]domain.Station{},
 		members:     map[string]map[string]domain.Membership{},
 		invites:     map[string]domain.Invitation{},
-		parcels:     map[string]domain.Parcel{},
+		parcels:       map[string]domain.Parcel{},
 		comments:    map[string][]domain.Comment{},
 		activities:  map[string][]domain.Activity{},
 		tokens:      map[string]domain.RefreshToken{},
