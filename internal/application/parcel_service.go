@@ -14,14 +14,14 @@ type ParcelService struct {
 }
 
 type CreateParcelInput struct {
-	StationID  string
-	Title      string
-	Body       string
-	Type       string
-	Visibility domain.ParcelVisibility
-	Priority   int
-	Tags       []string
-	AssigneeID string
+	StationID string
+	Title       string
+	Body        string
+	Type        string
+	Visibility  domain.ParcelVisibility
+	Priority    int
+	Tags        []string
+	AssigneeID  string
 }
 
 func NewParcelService(repo Repository, clock Clock, ids IDGenerator) *ParcelService {
