@@ -169,7 +169,7 @@ func (h *Handler) CreateParcel(c *gin.Context) {
 		writeError(c, err)
 		return
 	}
-	parcel, err := h.Parcels.Create(c.Request.Context(), appmw.ActorID(c), c.GetHeader("X-Request-ID"), application.CreateParcelInput{StationID: c.Param("stationID"), Title: in.Title, Body: in.Body, Type: in.Type, Visibility: in.Visibility, Priority: in.Priority, Tags: in.Tags, AssigneeID: in.AssigneeID}, appmw.Meta(c))
+	parcel, err := h.Parcels.Create(c.Request.Context(), appmw.ActorID(c), c.GetHeader("Idempotency-Key"), application.CreateParcelInput{StationID: c.Param("stationID"), Title: in.Title, Body: in.Body, Type: in.Type, Visibility: in.Visibility, Priority: in.Priority, Tags: in.Tags, AssigneeID: in.AssigneeID}, appmw.Meta(c))
 	if err != nil {
 		writeError(c, err)
 		return

@@ -36,7 +36,7 @@ func (s *ParcelService) Create(ctx context.Context, actorID, idempotencyKey stri
 	if strings.TrimSpace(in.Title) == "" || idempotencyKey == "" {
 		return domain.Parcel{}, domain.ErrInvalidTransition
 	}
-	scope := domain.IdempotencyScope(in.StationID, actorID, "parcel.create", meta.RequestID)
+	scope := domain.IdempotencyScope(in.StationID, actorID, "parcel.create", idempotencyKey)
 	parcelID, err := s.repo.DoIdempotent(ctx, scope, func() (string, error) {
 		now := s.clock.Now()
 		parcel := domain.Parcel{ID: s.ids.New(), StationID: in.StationID, Title: strings.TrimSpace(in.Title), Body: in.Body, Type: in.Type, Visibility: in.Visibility, Status: domain.ParcelDraft, Priority: in.Priority, Tags: append([]string(nil), in.Tags...), CreatorID: actorID, AssigneeID: in.AssigneeID, CreatedAt: now, UpdatedAt: now}
