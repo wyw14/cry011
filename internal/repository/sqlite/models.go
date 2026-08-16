@@ -24,54 +24,54 @@ type StationModel struct {
 
 type MembershipModel struct {
 	StationID string `gorm:"primaryKey;type:uuid"`
-	UserID    string `gorm:"primaryKey;type:uuid"`
-	Role      string `gorm:"not null;index"`
-	Status    string `gorm:"not null;index"`
-	JoinedAt  time.Time
+	UserID      string `gorm:"primaryKey;type:uuid"`
+	Role        string `gorm:"not null;index"`
+	Status      string `gorm:"not null;index"`
+	JoinedAt    time.Time
 }
 
 type ParcelModel struct {
-	ID         string `gorm:"primaryKey;type:uuid"`
-	StationID  string `gorm:"type:uuid;not null;index:idx_parcels_station_status"`
-	Title      string `gorm:"not null"`
-	Body       string `gorm:"type:text"`
-	Type       string `gorm:"index"`
-	Visibility string `gorm:"not null;index"`
-	Status     string `gorm:"not null;index:idx_parcels_station_status"`
-	Priority   int
-	Tags       []string `gorm:"serializer:json"`
-	CreatorID  string   `gorm:"type:uuid;not null;index"`
-	AssigneeID string   `gorm:"type:uuid;index"`
-	CreatedAt  time.Time
-	UpdatedAt  time.Time
-	DeletedAt  *time.Time `gorm:"index"`
+	ID          string `gorm:"primaryKey;type:uuid"`
+	StationID string `gorm:"type:uuid;not null;index:idx_parcels_station_status"`
+	Title       string `gorm:"not null"`
+	Body        string `gorm:"type:text"`
+	Type        string `gorm:"index"`
+	Visibility  string `gorm:"not null;index"`
+	Status      string `gorm:"not null;index:idx_parcels_station_status"`
+	Priority    int
+	Tags        []string `gorm:"serializer:json"`
+	CreatorID   string   `gorm:"type:uuid;not null;index"`
+	AssigneeID  string   `gorm:"type:uuid;index"`
+	CreatedAt   time.Time
+	UpdatedAt   time.Time
+	DeletedAt   *time.Time `gorm:"index"`
 }
 
 type AuditModel struct {
-	ID         string `gorm:"primaryKey;type:uuid"`
-	ActorID    string `gorm:"type:uuid;index"`
-	StationID  string `gorm:"type:uuid;index"`
-	Action     string `gorm:"not null;index"`
-	TargetType string `gorm:"not null"`
-	TargetID   string `gorm:"index"`
-	RequestID  string `gorm:"index"`
-	CreatedAt  time.Time
+	ID          string `gorm:"primaryKey;type:uuid"`
+	ActorID     string `gorm:"type:uuid;index"`
+	StationID string `gorm:"type:uuid;index"`
+	Action      string `gorm:"not null;index"`
+	TargetType  string `gorm:"not null"`
+	TargetID    string `gorm:"index"`
+	RequestID   string `gorm:"index"`
+	CreatedAt   time.Time
 }
 
 type InvitationModel struct {
-	ID        string `gorm:"primaryKey;type:uuid"`
+	ID          string `gorm:"primaryKey;type:uuid"`
 	StationID string `gorm:"type:uuid;not null;index"`
-	Email     string `gorm:"not null;index"`
-	Role      string `gorm:"not null"`
-	InvitedBy string `gorm:"type:uuid;not null"`
-	Status    string `gorm:"not null;index"`
-	ExpiresAt time.Time
-	CreatedAt time.Time
+	Email       string `gorm:"not null;index"`
+	Role        string `gorm:"not null"`
+	InvitedBy   string `gorm:"type:uuid;not null"`
+	Status      string `gorm:"not null;index"`
+	ExpiresAt   time.Time
+	CreatedAt   time.Time
 }
 
 type CommentModel struct {
 	ID        string    `gorm:"primaryKey;type:uuid"`
-	ParcelID  string    `gorm:"type:uuid;not null;index"`
+	ParcelID    string    `gorm:"type:uuid;not null;index"`
 	AuthorID  string    `gorm:"type:uuid;not null;index"`
 	Body      string    `gorm:"type:text;not null"`
 	Mentions  []string  `gorm:"serializer:json"`
@@ -79,13 +79,13 @@ type CommentModel struct {
 }
 
 type ActivityModel struct {
-	ID        string         `gorm:"primaryKey;type:uuid"`
+	ID          string         `gorm:"primaryKey;type:uuid"`
 	StationID string         `gorm:"type:uuid;not null;index"`
-	ActorID   string         `gorm:"type:uuid;not null;index"`
-	ParcelID  string         `gorm:"type:uuid;index"`
-	Kind      string         `gorm:"not null;index"`
-	Metadata  map[string]any `gorm:"serializer:json"`
-	CreatedAt time.Time      `gorm:"index"`
+	ActorID     string         `gorm:"type:uuid;not null;index"`
+	ParcelID      string         `gorm:"type:uuid;index"`
+	Kind        string         `gorm:"not null;index"`
+	Metadata    map[string]any `gorm:"serializer:json"`
+	CreatedAt   time.Time      `gorm:"index"`
 }
 
 type RefreshTokenModel struct {
@@ -106,9 +106,9 @@ type IdempotencyModel struct {
 }
 
 func (UserModel) TableName() string         { return "users" }
-func (StationModel) TableName() string      { return "stations" }
+func (StationModel) TableName() string    { return "stations" }
 func (MembershipModel) TableName() string   { return "membership_models" }
-func (ParcelModel) TableName() string       { return "parcels" }
+func (ParcelModel) TableName() string         { return "parcels" }
 func (AuditModel) TableName() string        { return "audit_events" }
 func (InvitationModel) TableName() string   { return "invitations" }
 func (CommentModel) TableName() string      { return "comments" }

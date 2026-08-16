@@ -14,8 +14,8 @@ import (
 
 type Handler struct {
 	Auth          *application.AuthService
-	Stations      *application.StationService
-	Parcels       *application.ParcelService
+	Stations    *application.StationService
+	Parcels         *application.ParcelService
 	Discovery     *application.DiscoveryService
 	Collaboration *application.CollaborationService
 	Admin         *application.AdminService
@@ -117,7 +117,7 @@ func (h *Handler) CreateStation(c *gin.Context) {
 
 func (h *Handler) Invite(c *gin.Context) {
 	var in struct {
-		Email string             `json:"email" binding:"required,email"`
+		Email string               `json:"email" binding:"required,email"`
 		Role  domain.StationRole `json:"role" binding:"required,oneof=admin member visitor"`
 	}
 	if err := c.ShouldBindJSON(&in); err != nil {
@@ -157,19 +157,19 @@ func (h *Handler) TransferOwnership(c *gin.Context) {
 
 func (h *Handler) CreateParcel(c *gin.Context) {
 	var in struct {
-		Title      string                  `json:"title" binding:"required,max=200"`
-		Body       string                  `json:"body" binding:"max=20000"`
-		Type       string                  `json:"type" binding:"required"`
+		Title      string                `json:"title" binding:"required,max=200"`
+		Body       string                `json:"body" binding:"max=20000"`
+		Type       string                `json:"type" binding:"required"`
 		Visibility domain.ParcelVisibility `json:"visibility" binding:"required,oneof=public station private"`
-		Priority   int                     `json:"priority" binding:"min=0,max=5"`
-		Tags       []string                `json:"tags"`
-		AssigneeID string                  `json:"assignee_id"`
+		Priority   int                   `json:"priority" binding:"min=0,max=5"`
+		Tags       []string              `json:"tags"`
+		AssigneeID string                `json:"assignee_id"`
 	}
 	if err := c.ShouldBindJSON(&in); err != nil {
 		writeError(c, err)
 		return
 	}
-	parcel, err := h.Parcels.Create(c.Request.Context(), appmw.ActorID(c), c.GetHeader("Idempotency-Key"), application.CreateParcelInput{StationID: c.Param("stationID"), Title: in.Title, Body: in.Body, Type: in.Type, Visibility: in.Visibility, Priority: in.Priority, Tags: in.Tags, AssigneeID: in.AssigneeID}, appmw.Meta(c))
+	parcel, err := h.Parcels.Create(c.Request.Context(), appmw.ActorID(c), c.GetHeader("X-Request-ID"), application.CreateParcelInput{StationID: c.Param("stationID"), Title: in.Title, Body: in.Body, Type: in.Type, Visibility: in.Visibility, Priority: in.Priority, Tags: in.Tags, AssigneeID: in.AssigneeID}, appmw.Meta(c))
 	if err != nil {
 		writeError(c, err)
 		return
