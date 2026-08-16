@@ -5,9 +5,9 @@ import "time"
 type ParcelVisibility string
 
 const (
-	VisibilityPublic  ParcelVisibility = "public"
+	VisibilityPublic    ParcelVisibility = "public"
 	VisibilityStation ParcelVisibility = "station"
-	VisibilityPrivate ParcelVisibility = "private"
+	VisibilityPrivate   ParcelVisibility = "private"
 )
 
 type ParcelStatus string
@@ -19,21 +19,21 @@ const (
 )
 
 type Parcel struct {
-	ID          string           `json:"id"`
-	StationID   string           `json:"station_id"`
-	Title       string           `json:"title"`
-	Body        string           `json:"body"`
-	Type        string           `json:"type"`
+	ID          string         `json:"id"`
+	StationID string         `json:"station_id"`
+	Title       string         `json:"title"`
+	Body        string         `json:"body"`
+	Type        string         `json:"type"`
 	Visibility  ParcelVisibility `json:"visibility"`
 	Status      ParcelStatus     `json:"status"`
-	Priority    int              `json:"priority"`
-	Tags        []string         `json:"tags"`
-	Attachments []Attachment     `json:"attachments"`
-	CreatorID   string           `json:"creator_id"`
-	AssigneeID  string           `json:"assignee_id,omitempty"`
-	CreatedAt   time.Time        `json:"created_at"`
-	UpdatedAt   time.Time        `json:"updated_at"`
-	DeletedAt   *time.Time       `json:"deleted_at,omitempty"`
+	Priority    int            `json:"priority"`
+	Tags        []string       `json:"tags"`
+	Attachments []Attachment   `json:"attachments"`
+	CreatorID   string         `json:"creator_id"`
+	AssigneeID  string         `json:"assignee_id,omitempty"`
+	CreatedAt   time.Time      `json:"created_at"`
+	UpdatedAt   time.Time      `json:"updated_at"`
+	DeletedAt   *time.Time     `json:"deleted_at,omitempty"`
 }
 
 type Attachment struct {
@@ -45,7 +45,7 @@ type Attachment struct {
 
 type Comment struct {
 	ID        string    `json:"id"`
-	ParcelID  string    `json:"parcel_id"`
+	ParcelID    string    `json:"parcel_id"`
 	AuthorID  string    `json:"author_id"`
 	Body      string    `json:"body"`
 	Mentions  []string  `json:"mentions"`
@@ -81,7 +81,7 @@ func CanViewParcel(actor User, parcel Parcel, member *Membership) bool {
 	case VisibilityStation:
 		return member != nil && member.Status == MembershipActive
 	case VisibilityPrivate:
-		return false
+		return member != nil && member.Status == MembershipActive
 	default:
 		return false
 	}

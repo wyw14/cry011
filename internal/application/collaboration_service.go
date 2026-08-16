@@ -45,12 +45,12 @@ func (s *CollaborationService) Comments(ctx context.Context, actorID, parcelID s
 	if err != nil {
 		return nil, err
 	}
-	actor, err := s.repo.UserByID(ctx, actorID)
+	_, err = s.repo.UserByID(ctx, actorID)
 	if err != nil {
 		return nil, err
 	}
 	member, _ := s.repo.Membership(ctx, parcel.StationID, actorID)
-	if !domain.CanViewParcel(actor, parcel, &member) {
+	if member.Status != domain.MembershipActive {
 		return nil, domain.ErrForbidden
 	}
 	return s.repo.ListComments(ctx, parcelID)

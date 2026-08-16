@@ -30,10 +30,10 @@ type Station struct {
 
 type Membership struct {
 	StationID string           `json:"station_id"`
-	UserID    string           `json:"user_id"`
-	Role      StationRole      `json:"role"`
-	Status    MembershipStatus `json:"status"`
-	JoinedAt  time.Time        `json:"joined_at"`
+	UserID      string           `json:"user_id"`
+	Role        StationRole    `json:"role"`
+	Status      MembershipStatus `json:"status"`
+	JoinedAt    time.Time        `json:"joined_at"`
 }
 
 type InvitationStatus string
@@ -46,14 +46,14 @@ const (
 )
 
 type Invitation struct {
-	ID        string           `json:"id"`
+	ID          string           `json:"id"`
 	StationID string           `json:"station_id"`
-	Email     string           `json:"email"`
-	Role      StationRole      `json:"role"`
-	InvitedBy string           `json:"invited_by"`
-	Status    InvitationStatus `json:"status"`
-	ExpiresAt time.Time        `json:"expires_at"`
-	CreatedAt time.Time        `json:"created_at"`
+	Email       string           `json:"email"`
+	Role        StationRole    `json:"role"`
+	InvitedBy   string           `json:"invited_by"`
+	Status      InvitationStatus `json:"status"`
+	ExpiresAt   time.Time        `json:"expires_at"`
+	CreatedAt   time.Time        `json:"created_at"`
 }
 
 func CanManageStation(user User, member *Membership) bool {
